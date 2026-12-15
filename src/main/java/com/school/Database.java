@@ -20,6 +20,11 @@ public final class Database {
         String pass = env("DB_PASS", "root");
         String url = "jdbc:mysql://" + host + ":" + port + "/" + name
                 + "?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
+         try {
+                Class.forName("com.mysql.cj.jdbc.Driver");
+            } catch (ClassNotFoundException e) {
+                throw new SQLException("MySQL JDBC driver class not found", e);
+            }
         return DriverManager.getConnection(url, user, pass);
     }
 }
