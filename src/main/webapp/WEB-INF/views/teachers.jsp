@@ -1,0 +1,8 @@
+<%@ page contentType="text/html;charset=UTF-8" %><%@ page import="java.util.List,com.school.Teacher" %>
+<!doctype html><html><head><title>Teachers</title><link rel="stylesheet" href="<%=request.getContextPath()%>/style.css"></head><body><main class="card wide">
+<header><h1>Teachers</h1><a href="<%=request.getContextPath()%>/dashboard">Dashboard</a></header>
+<% if ("admin".equals(session.getAttribute("role"))) { %><h2>Add teacher</h2><form method="post" action="<%=request.getContextPath()%>/teachers">
+<input type="hidden" name="action" value="add"><div class="grid"><label>Name<input name="name" required></label><label>Subject<input name="subject"></label><label>Email<input type="email" name="email"></label><label>Phone<input name="phone"></label></div><button>Add teacher</button></form><% } %>
+<h2>Teacher list</h2><table><tr><th>ID</th><th>Name</th><th>Subject</th><th>Email</th><th>Phone</th><% if ("admin".equals(session.getAttribute("role"))) { %><th>Action</th><% } %></tr>
+<% for (Teacher.TeacherRecord t : (List<Teacher.TeacherRecord>)request.getAttribute("teachers")) { %><tr><td><%=t.id()%></td><td><%=t.name()%></td><td><%=t.subject()==null?"":t.subject()%></td><td><%=t.email()==null?"":t.email()%></td><td><%=t.phone()==null?"":t.phone()%></td>
+<% if ("admin".equals(session.getAttribute("role"))) { %><td><form method="post" action="<%=request.getContextPath()%>/teachers" onsubmit="return confirm('Delete this teacher?')"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<%=t.id()%>"><button class="danger">Delete</button></form></td><% } %></tr><% } %></table></main></body></html>
