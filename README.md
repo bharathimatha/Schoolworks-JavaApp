@@ -53,3 +53,6 @@ Copy the WAR to Tomcat's `webapps/ROOT.war` (or `webapps/school-management.war` 
 - The database container stores data in the named volume `mysql_data`.
 - Passwords are hashed with BCrypt.
 - This is a learning starter project, not production-hardened. Add CSRF protection, output escaping, authorization policies, connection pooling, secret management, and automated tests before production use.
+
+# Schoolworks-JavaApp
+This project is for the school children to stay updated with the completed lessons.
